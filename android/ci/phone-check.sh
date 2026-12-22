@@ -1,21 +1,25 @@
 #!/usr/bin/env bash
 # Installs the APK on a running emulator, opens every part of it and fails if it crashes.
 set -euo pipefail
+
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 P=com.libexil.starforge; S=build/screens; mkdir -p "$S"
+# Small copies of the screenshots go in the log, one line each, so they can be looked at without a download.
+show() { for f in "$S"/*.png; do [ -f "$f" ] && echo "SHOT $(basename "$f") $(convert "$f" -resize 360x -quality 60 jpg:- | base64 -w0)"; done; true; }
 shot() { adb exec-out screencap -p > "$S/$1.png"; }
 page() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; adb shell cat /sdcard/ui.xml 2>/dev/null || true; }
 tap() { # tap the first thing whose text or description matches
-  local b; b="$(page | tr '>' '\n' | grep -E "(text|content-desc)=\"$1" | head -1 | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' || true)"
-  [ -n "$b" ] || { echo "couldn't find '$1' on screen"; shot "missing"; return 1; }
+  local b; b="$(page | tr '>' '\n' | grep -E "(text|content-desc|hint)=\"$1" | head -1 | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' || true)"
+  [ -n "$b" ] || { echo "couldn't find '$1' on screen"; shot missing; page | tr '>' '\n' | grep -oE '(text|content-desc|hint)="[^"]+"' | head -40; adb logcat -d -s StarForge:* chromium:* AndroidRuntime:E | tail -30; return 1; }
   local n; IFS=' ' read -r -a n <<<"$(echo "$b" | tr -c '0-9' ' ' | xargs)"
   adb shell input tap $(( (n[0]+n[2])/2 )) $(( (n[1]+n[3])/2 )); sleep 2
 }
+trap show EXIT
 adb logcat -c
 adb install -r build/StarForge-*.apk
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell am start -W -n $P/.MainActivity; sleep 8; shot 1-setup
-tap "Town, postcode" ; adb shell input text "40.36,-74.59"; sleep 2; adb shell input keyevent 111; sleep 1; tap "40.36, -74.59"; sleep 20; shot 2-tonight
+tap "(Search for a place|Town, postcode)"; adb shell input text "40.36,-74.59"; sleep 2; adb shell input keyevent 111; sleep 1; tap "40.36, -74.59"; sleep 20; shot 2-tonight
 for t in Satellites Aurora Meteors Launches; do tap "$t"; shot "3-$t"; done
 tap "Point at the sky"; sleep 4; shot 4-point
 page | tr '>' '\n' | grep -oE 'text="(Facing|Straight|Drag)[^"]*"' || { echo "Point mode didn't open"; exit 1; }
