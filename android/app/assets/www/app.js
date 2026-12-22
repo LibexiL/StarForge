@@ -1,5 +1,5 @@
 'use strict';
-const SF = (() => {
+window.SF = (() => {
   const $ = s => document.querySelector(s), page = $('#page'), sheet = $('#sheet'), box = $('#sheet section');
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const TABS = [['Tonight', '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>'], ['Satellites', '<path d="M9 15l6-6M4 9l5-5 4 4-5 5zM11 16l5-5 4 4-5 5zM4 16a4 4 0 0 0 4 4"/>'],
