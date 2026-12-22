@@ -89,7 +89,7 @@ const Scenes = (() => {
       for (let i = 0; i < 7; i++) { const a = (t * .11 + i / 7) % 1; x.fillStyle = `rgba(220,208,232,${.2 * max(0, sin(PI * min(1, a * 1.08)))})`; this.dot(x, cx + (27 + 26 * a * a + 5 * sin(a * 7 + i)) * s, cy - (88 + 105 * a) * s, (4 + 13 * a) * s); }
     }
     starry(x, t) {
-      const cx = this.w * .8, cy = this.h * .17, k = .5 + this.s / 2, b = 130 * k * (1 + .04 * sin(t * .6));
+      const cx = this.w * .8, cy = this.h * (this.h > this.w ? .5 : .19), k = .5 + this.s / 2, b = 130 * k * (1 + .04 * sin(t * .6));
       this.glow(x, cx, cy, b, [[0, 'rgba(255,236,200,.34)'], [1, 'rgba(255,236,200,0)']]);
       const r = 25 * k; x.fillStyle = '#ffeccb'; x.beginPath(); x.arc(cx, cy, r, -2.05, 1.05 + .55); x.arc(cx - r * .45, cy - r * .25, r * .88, 1.35, -1.75, true); x.fill();
     }
