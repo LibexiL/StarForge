@@ -14,10 +14,12 @@ from starforge.config import Settings  # noqa: E402
 from starforge.places import clock  # noqa: E402
 
 
-def case(name, lat, lon, now, cover=None, kp=None, chance=9, **kw):
+def case(name, lat, lon, now, cover=None, kp=None, chance=9, gap=False, **kw):
     s = Settings(place=name, lat=lat, lon=lon, tz=F.TZ, **kw)
     obs = Observer(lat, lon)
     c, k, o, la = F.clouds(cover), F.kp(kp) if kp else F.kp(), F.ovation(chance), F.launches()
+    if gap:  # NOAA sometimes leaves out the hours around now
+        k = [r for r in k if not now - 9000 < aurora.utc(r["time_tag"]) < now + 30000]
     sky = planner.build(s, now, clouds=weather.parse(c), kp=aurora.parse_kp(k), ovation=aurora.parse_ovation(o, lat, lon),
                         launch_data=launches.parse(la, obs), orbits={n: satellites.parse_tle(t) for n, t in F.TLES.items()})
     alerts = []
@@ -28,7 +30,7 @@ def case(name, lat, lon, now, cover=None, kp=None, chance=9, **kw):
     return {"name": name, "settings": vars(s), "now": now, "clouds": c, "kp": k, "chance": chance, "launches": la,
             "tles": {str(a): b for a, b in F.TLES.items()},
             "night": n and [n.sunset, n.sunrise, n.dark_start, n.dark_end], "moon": moon_phase(now), "kp_needed": sky.kp_needed,
-            "nearby": sky.aurora_now.nearby, "overhead": sky.aurora_now.overhead,
+            "kp_now": getattr(aurora.kp_at(sky.kp, now), "kp", None), "nearby": sky.aurora_now.nearby, "overhead": sky.aurora_now.overhead,
             "headline": planner.headline(sky, s, lambda t: clock(t, s.tz)),
             "passes": [[p.sat.norad, p.start, p.end, p.max_alt, p.peak_az, p.magnitude] for p in sky.passes],
             "events": [[e.id, e.title, e.detail, e.start, e.end, e.sky] for e in sky.events], "alerts": alerts}
@@ -37,7 +39,7 @@ def case(name, lat, lon, now, cover=None, kp=None, chance=9, **kw):
 CASES = [case("New Jersey", F.LAT, F.LON, F.NOW), case("Fairbanks", 64.84, -147.72, F.NOW, lambda h: 10, chance=60),
          case("Storm", 47.6, -122.3, F.NOW, lambda h: 20, lambda h: 7.33, alert_webcasts=True),
          case("Dunedin", -45.87, 170.5, F.NOW + 9 * 3600, lambda h: 5 if h % 7 < 4 else 60), case("Svalbard night", 78.2, 15.6, F.NOW, lambda h: 0),
-         case("Svalbard summer", 78.2, 15.6, F.NOW + 182 * 86400), case("Quito", -0.18, -78.47, F.NOW + 13 * 86400)]
+         case("Svalbard summer", 78.2, 15.6, F.NOW + 182 * 86400), case("Gap", F.LAT, F.LON, F.NOW, gap=True), case("Quito", -0.18, -78.47, F.NOW + 13 * 86400)]
 
 if __name__ == "__main__":
     out = ROOT / "android" / "tests" / "vectors.json"

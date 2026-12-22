@@ -112,10 +112,10 @@ window.SF = (() => {
     for (const [q, t] of marks) { x.fillStyle = css('text'); x.beginPath(); x.arc(...q, 3.5, 0, 7); x.fill(); const left = q[0] > cx; x.textAlign = left ? 'right' : 'left'; x.fillText(t, q[0] + (left ? -9 : 9), q[1] - 11); }
   }
   function kp(x, w, h, a) {
-    const L = 18, B = h - 22, y = v => B - (B - 12) * Math.min(v, 9) / 9, bw = (w - L) / a.slots.length;
+    const L = 18, B = h - 22, y = v => B - (B - 12) * Math.min(v, 9) / 9, bw = (w - L) / (a.slots[a.slots.length - 1].i + 1); let used = -99;
     x.textAlign = 'right'; for (const k of [0, 3, 6, 9]) { x.strokeStyle = 'rgba(255,226,190,.15)'; x.beginPath(); x.moveTo(L, y(k)); x.lineTo(w, y(k)); x.stroke(); x.fillStyle = css('muted'); x.fillText(k, L - 6, y(k)); }
-    a.slots.forEach((s, i) => { x.globalAlpha = s.past ? .4 : 1; x.fillStyle = s.kp < 5 ? css('aurora') : s.kp < 7 ? css('meteor') : '#ff7d8b'; x.beginPath(); x.roundRect(L + i * bw + 1, y(s.kp), Math.max(2, bw - 2), Math.max(2, B - y(s.kp)), 3); x.fill(); x.globalAlpha = 1;
-      if (i && s.day !== a.slots[i - 1].day && i < a.slots.length - 5) { x.fillStyle = css('muted'); x.textAlign = 'left'; x.fillText(s.day.slice(0, w < 420 && s.day.endsWith('day') && s.day !== 'Today' ? 3 : 9), L + i * bw, h - 9); } });
+    a.slots.forEach((s, k) => { const i = s.i; x.globalAlpha = s.past ? .4 : 1; x.fillStyle = s.kp < 5 ? css('aurora') : s.kp < 7 ? css('meteor') : '#ff7d8b'; x.beginPath(); x.roundRect(L + i * bw + 1, y(s.kp), Math.max(2, bw - 2), Math.max(2, B - y(s.kp)), 3); x.fill(); x.globalAlpha = 1;
+      if (k && s.day !== a.slots[k - 1].day && w - L - i * bw > 48 && i * bw - used > 62) { used = i * bw; x.fillStyle = css('muted'); x.textAlign = 'left'; x.fillText(s.day.slice(0, w < 420 && s.day.endsWith('day') && s.day !== 'Today' ? 3 : 9), L + i * bw, h - 9); } });
     if (a.needValue <= 9) { x.strokeStyle = css('text'); x.lineWidth = 1.4; x.setLineDash([5, 4]); x.beginPath(); x.moveTo(L, y(a.needValue)); x.lineTo(w, y(a.needValue)); x.stroke(); x.setLineDash([]); x.fillStyle = css('text'); x.textAlign = 'left'; x.fillText('What you need', L + 4, y(a.needValue) - 10); }
   }
 

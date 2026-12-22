@@ -261,7 +261,7 @@ class Sky(val s: Settings, val now: Double, val clouds: Clouds?, val kp: List<Kp
                 "sub" to (ahead?.detail ?: top?.let { "The forecast tops out at Kp ${n1(it)}." + if (kpNeeded > 9) " Your place is so far from the pole that even the biggest storms rarely reach it." else "" } ?: ""),
                 "kp" to slot?.let { n1(it.kp) }, "need" to if (kpNeeded > 9) "Over 9" else n0(max(1.0, kpNeeded)), "needValue" to kpNeeded,
                 "near" to aurora?.nearby, "over" to aurora?.overhead,
-                "slots" to kp.filter { it.start >= now - 86400 }.map { mapOf("kp" to it.kp, "past" to (it.start + 10800 <= now), "day" to c.day(it.start), "hour" to c.at(it.start).hour) }),
+                "slots" to kp.filter { it.start >= now - 86400 }.let { l -> l.map { mapOf("i" to Math.rint((it.start - l[0].start) / 10800).toInt(), "kp" to it.kp, "past" to (it.start + 10800 <= now), "day" to c.day(it.start), "hour" to c.at(it.start).hour) } }),
             "meteors" to showers.map { m ->
                 val seen = m.night != null && m.rate >= 1
                 val at = m.night?.sunset ?: m.peak

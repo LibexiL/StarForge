@@ -33,6 +33,7 @@ fun main(args: Array<String>) {
         if (k != null) listOf(k.sunset, k.sunrise, k.darkStart, k.darkEnd).forEachIndexed { i, v -> if (v == null || n[i] == null) same("$name night $i", v, n[i]) else near("$name night $i", v, n[i].num(), 1.0) }
         near("$name moon", sky.moon.second, c["moon"].arr()[1].num(), 1e-6)
         near("$name kp needed", sky.kpNeeded, c["kp_needed"].num(), 1e-9)
+        same("$name kp now", Aurora.at(sky.kp, now)?.kp, (c["kp_now"] as? Number)?.toDouble())
         same("$name nearby", sky.aurora!!.nearby, c["nearby"].num().toInt())
         same("$name overhead", sky.aurora!!.overhead, c["overhead"].num().toInt())
         val h = sky.headline(Clock(s.tz, false, now))

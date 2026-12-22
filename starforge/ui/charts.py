@@ -307,7 +307,7 @@ class KpChart(Cached):
         slots = [s for s in self.sky.kp if now - 86400 <= s.start]
         left, bottom, top = 30, self.height() - 26, 16
         w = self.width() - left
-        bw = w / max(1, len(slots))
+        bw = w / (round((slots[-1].start - slots[0].start) / 10800) + 1) if slots else w
 
         def y(kp): return bottom - (bottom - top) * min(kp, 9) / 9
 
@@ -320,7 +320,8 @@ class KpChart(Cached):
             p.setPen(QColor(theme.FAINT))
             p.drawText(QRectF(0, y(k) - 9, 22, 18), Qt.AlignRight | Qt.AlignVCenter, str(k))
         last_day = None
-        for i, s in enumerate(slots):
+        for s in slots:  # placed by time, since the forecast can have gaps
+            i = round((s.start - slots[0].start) / 10800)
             col = QColor(theme.KIND["aurora"] if s.kp < 5 else "#ffc65c" if s.kp < 7 else theme.BAD)
             if s.start + 10800 <= now:
                 col.setAlpha(95)
@@ -330,7 +331,7 @@ class KpChart(Cached):
             p.drawRoundedRect(QRectF(bx + 1.5, y(s.kp), max(2, bw - 3), max(2, bottom - y(s.kp))), 3, 3)
             d = day(s.start, self.tz, now)
             if d != last_day and (last_day is not None or bw * 8 > 60):
-                if place_time(s.start, self.tz).hour < 6 and i < len(slots) - 3:
+                if place_time(s.start, self.tz).hour < 6 and self.width() - bx > 80:
                     p.setPen(QColor(theme.MUTED))
                     p.drawText(QRectF(bx, bottom + 6, 110, 18), Qt.AlignLeft, d)
             last_day = d

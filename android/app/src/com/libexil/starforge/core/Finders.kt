@@ -203,7 +203,8 @@ object Aurora {
         return out.sortedBy { it.start }
     }
 
-    fun at(slots: List<KpSlot>, t: Double) = slots.firstOrNull { t >= it.start && t < it.start + 10800 }
+    /** The slot covering t. NOAA's file sometimes has a gap around now, so the last one from 6 hours back will do. */
+    fun at(slots: List<KpSlot>, t: Double) = slots.lastOrNull { t >= it.start && t < it.start + 21600 }
 
     /** Reads the big model file in one pass without building a tree: it has 65,000 grid cells. */
     fun parseOvation(text: String, lat: Double, lon: Double): AuroraNow {

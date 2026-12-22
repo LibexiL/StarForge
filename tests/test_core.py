@@ -123,6 +123,12 @@ def test_older_kp_format():
     assert aurora.storm_scale(4.33) == ""
 
 
+def test_a_gap_in_the_kp_forecast():
+    slots = [s for s in aurora.parse_kp(F.kp()) if not F.NOW - 9000 < s.start < F.NOW + 30000]
+    assert aurora.kp_at(slots, F.NOW) is not None
+    assert aurora.kp_at(slots, F.NOW + 25000) is None
+
+
 def test_bad_orbit_data_is_refused():
     with pytest.raises(ValueError):
         satellites.parse_tle("No GP data found")

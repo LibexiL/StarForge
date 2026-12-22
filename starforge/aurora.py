@@ -49,7 +49,8 @@ def parse_kp(data) -> list[KpSlot]:
 
 
 def kp_at(slots: list[KpSlot], t: float) -> KpSlot | None:
-    return next((s for s in slots if s.start <= t < s.start + 10800), None)
+    """The slot covering t. NOAA's file sometimes has a gap around now, so the last one from 6 hours back will do."""
+    return next((s for s in reversed(slots) if s.start <= t < s.start + 21600), None)
 
 
 @dataclass
