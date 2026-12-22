@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StarForge</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><h1 id="brand">StarForge</h1><span></span>
+  <button id="aim" class="icon" hidden aria-label="Point at the sky"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" class="line"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/></svg></button>
+  <button id="look" class="icon" aria-label="Change the background"><svg viewBox="0 0 24 24"><path d="M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z"/></svg></button>
+  <button id="gear" class="icon" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h3m5 0h8" class="line"/><circle cx="15.5" cy="7" r="2.4" class="line"/><circle cx="9.5" cy="17" r="2.4" class="line"/></svg></button>
+</header>
+<div id="update" hidden></div>
+<main id="page"></main>
+<nav id="tabs"></nav>
+<div id="sheet" hidden><div class="shade"></div><section role="dialog" aria-modal="true"></section></div>
+<div id="point" hidden><canvas aria-hidden="true"></canvas>
+  <div class="top"><b id="facing"></b><button class="icon" id="unpoint" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" class="line"/></svg></button></div>
+  <div class="low"><div id="info"></div><div id="picks"></div></div></div>
+<div id="toast" role="status"></div>
+<script src="scenes.js"></script>
+<script src="point.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

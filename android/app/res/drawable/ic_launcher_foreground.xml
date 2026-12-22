@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- StarForge icon: a four-point star over a hill. Safe zone is the middle 66dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#d9694a" android:fillAlpha="0.55" android:pathData="M0,72 h108 v36 h-108 Z" />
+    <path android:fillColor="#14122b" android:pathData="M0,108 V82 Q54,66 108,82 V108 Z" />
+    <path android:fillColor="#ffd37a" android:strokeColor="#ffe9bd" android:strokeWidth="1.4" android:strokeLineJoin="round"
+        android:pathData="M54,25 L58.5,43.5 L77,48 L58.5,52.5 L54,71 L49.5,52.5 L31,48 L49.5,43.5 Z" />
+    <path android:fillColor="#ffffff" android:pathData="M34,33 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M73,31 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M72,62 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+</vector>

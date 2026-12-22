@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.StarForge" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/sf_window</item>
+        <item name="android:colorBackground">@color/sf_window</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/sf_window</item>
+        <item name="android:colorAccent">@color/sf_accent</item>
+        <item name="android:textColorPrimary">@color/sf_text</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

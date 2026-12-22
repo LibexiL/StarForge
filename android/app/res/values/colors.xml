@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sf_window">#14122b</color>
+    <color name="sf_accent">#ffc978</color>
+    <color name="sf_text">#fbf1e4</color>
+    <color name="sf_icon_bg">#2a2760</color>
+</resources>

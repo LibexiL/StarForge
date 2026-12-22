@@ -1,0 +1,6 @@
+.tools/
+build/
+keystore.properties
+*.jks
+*.keystore
+tests/vectors.json
