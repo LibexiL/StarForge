@@ -91,7 +91,7 @@ const Scenes = (() => {
     starry(x, t) {
       const cx = this.w * .8, cy = this.h * (this.h > this.w ? .5 : .19), k = .5 + this.s / 2, b = 130 * k * (1 + .04 * sin(t * .6));
       this.glow(x, cx, cy, b, [[0, 'rgba(255,236,200,.34)'], [1, 'rgba(255,236,200,0)']]);
-      const r = 25 * k; x.fillStyle = '#ffeccb'; x.beginPath(); x.arc(cx, cy, r, -2.05, 1.05 + .55); x.arc(cx - r * .45, cy - r * .25, r * .88, 1.35, -1.75, true); x.fill();
+      const r = 25 * k; x.save(); x.beginPath(); x.rect(cx - 2 * r, cy - 2 * r, 4 * r, 4 * r); x.arc(cx - r * .44, cy - r * .24, r * .88, 0, TAU); x.clip('evenodd'); x.fillStyle = '#ffeccb'; this.dot(x, cx, cy, r); x.restore();
     }
     satellites(x, t) {
       [[34, .42, .30, 1], [47, .22, .12, .7], [61, .62, .42, .55]].forEach(([period, y0, bow, k], i) => {

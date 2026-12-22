@@ -33,6 +33,7 @@ import java.util.concurrent.Executors
 /** Shows the page in assets/www. All the thinking happens in core/; the page only draws what it's given. */
 class MainActivity : Activity() {
     private lateinit var web: WebView
+    @Volatile private var edges = "0"   // room for the status bar; sent again once the page has loaded
     private val main = Handler(Looper.getMainLooper())
     private val work = Executors.newSingleThreadExecutor()
     private val store by lazy { Store.of(this) }
@@ -59,7 +60,8 @@ class MainActivity : Activity() {
             @Suppress("DEPRECATION") val bottom = insets.systemWindowInsetBottom
             v.setPadding(0, 0, 0, 0)
             val d = resources.displayMetrics.density
-            js("window.SF && SF.insets(${top / d}, ${if (Build.VERSION.SDK_INT >= 35) bottom / d else 0f})")
+            edges = "window.SF && SF.insets(${top / d}, ${if (Build.VERSION.SDK_INT >= 35) bottom / d else 0f})"
+            js(edges)
             insets
         }
         web.loadUrl("file:///android_asset/www/index.html#${intent.getIntExtra("tab", 0)}")
@@ -157,7 +159,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun map() = bg { store.skyMap()?.let { js("SF.map(${toJson(it)})") } }
         @Suppress("DEPRECATION") @JavascriptInterface fun screenTurn(): Int = windowManager.defaultDisplay.rotation
         @JavascriptInterface fun buzz() = runOnUiThread { web.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) }
-        @JavascriptInterface fun ready() { refresh() }
+        @JavascriptInterface fun ready() { js(edges); refresh() }
 
         @JavascriptInterface fun save(json: String) = bg {
             val before = store.settings

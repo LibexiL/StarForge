@@ -19,7 +19,9 @@ adb logcat -c
 adb install -r build/StarForge-*.apk
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell am start -W -n $P/.MainActivity; sleep 8; shot 1-setup
-tap "android.widget.EditText"; adb shell input text "40.36,-74.59"; sleep 2; tap "40.36, -74.59"; sleep 20; shot 2-tonight
+box="$(page | tr '>' '\n' | grep 'text="Use my location' | grep -oE '[0-9]+,[0-9]+' | head -1)"
+adb shell input tap 400 $(( ${box#*,} - 120 )); sleep 2; # the search box sits right above that button
+ adb shell input text "40.36,-74.59"; sleep 2; shot 1b-typed; tap "40.36, -74.59"; sleep 20; shot 2-tonight
 for t in Satellites Aurora Meteors Launches; do tap "$t"; shot "3-$t"; done
 tap "Point at the sky"; sleep 4; shot 4-point
 page | tr '>' '\n' | grep -oE 'text="(Facing|Straight|Drag)[^"]*"' || { echo "Point mode didn't open"; exit 1; }
