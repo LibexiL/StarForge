@@ -1,10 +1,12 @@
-<p align="center"><img src="assets/starforge.png" width="96" alt="StarForge icon"></p>
-<h1 align="center">StarForge</h1>
+<p align="center"><img src="assets/starforge.png" width="96" alt="StarGazer icon"></p>
+<h1 align="center">StarGazer</h1>
 <p align="center">Tells you when there's something worth seeing up there, and only when the sky is clear.</p>
 
-![StarForge on Windows](assets/windows.png)
+> **StarGazer used to be called StarForge.** It's the same app: installed copies update as usual and keep their settings. The repo and the download files still use the old name for now, so older versions can find the update.
 
-StarForge watches the ISS, the aurora, meteor showers and rocket launches for your spot, checks the cloud forecast, and pings you when it's worth stepping outside. Windows and Android, free and open source.
+![StarGazer on Windows](assets/windows.png)
+
+StarGazer watches the ISS, the aurora, meteor showers and rocket launches for your spot, checks the cloud forecast, and pings you when it's worth stepping outside. Windows and Android, free and open source.
 
 ## What it does
 - **Tonight**: one strip from sunset to sunrise with cloud cover, the Moon's path and everything on
@@ -16,7 +18,7 @@ StarForge watches the ISS, the aurora, meteor showers and rocket launches for yo
 - **Moving backgrounds**: starry night, satellites, aurora, falling stars or a rocket launch. They follow the category, or keep your favorite, or turn the motion off
 - **Point mode** (Android): hold your phone up to see satellites, planets, stars and meteor radiants where they really are. Pick one and follow the arrow
 
-![StarForge on Android](assets/android.png)
+![StarGazer on Android](assets/android.png)
 
 ## Install
 Get the newest version from [Releases](https://github.com/LibexiL/StarForge/releases/latest).
@@ -49,4 +51,14 @@ bash android/build.sh            # builds the APK (needs Java 17+, no Android St
 ```
 **Releasing:** raise the version in `starforge/__init__.py` and in `android/app/AndroidManifest.xml` (also `versionCode`), add `release-notes/vX.Y.Z.md`, and push to `main`. GitHub tests both apps and publishes them together.
 
-MIT licence. The [Nunito](https://github.com/googlefonts/nunito) font is under the SIL Open Font License (`assets/fonts/OFL.txt`).
+## License
+MIT, see [LICENSE](LICENSE). The [Nunito](https://github.com/googlefonts/nunito) font is under the SIL Open Font License (`assets/fonts/OFL.txt`).
+
+## More apps
+- [BexHub](https://github.com/LibexiL/ForgeHub): install and update the Windows apps
+- [RadarForge](https://github.com/LibexiL/RadarForge): weather radar for Windows and Linux
+- [RadarForge for Android](https://github.com/LibexiL/RadarForge-Android): weather radar on your phone
+- [SPC Helper](https://github.com/LibexiL/SPCForge): storm outlooks and watches
+- [TremorTracker](https://github.com/LibexiL/QuakeForge): earthquake alerts
+- [WetPaint](https://github.com/LibexiL/ThemeForge): one palette for your desktop
+- [AndroHome](https://github.com/LibexiL/AndroForge): Android launcher

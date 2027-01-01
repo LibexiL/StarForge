@@ -89,7 +89,7 @@ class SettingsDialog(QDialog):
     def __init__(self, s: Settings, parent=None):
         super().__init__(parent)
         self.s = s
-        self.setWindowTitle("StarForge settings")
+        self.setWindowTitle("StarGazer settings")
         self.resize(560, 700)
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 14)
@@ -151,7 +151,7 @@ class SettingsDialog(QDialog):
             self.upd.addItem(label, key)
         self.upd.setCurrentIndex(self.upd.findData(s.update_mode))
         self.lay.addWidget(self.upd)
-        self.lay.addWidget(QLabel(f"You have StarForge {__version__}.", objectName="muted"))
+        self.lay.addWidget(QLabel(f"You have StarGazer {__version__}.", objectName="muted"))
         self.lay.addStretch()
 
         buttons = QHBoxLayout()

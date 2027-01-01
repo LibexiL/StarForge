@@ -17,7 +17,7 @@ window.SF = (() => {
   const event = e => card(e.kind, e.time, e.sub, e.title, e.detail, e.sky ? tag(SKY[e.sky], e.sky) : '', `data-go="${KIND[e.kind]}"`);
   const pages = [
     k => `<h2>${esc(k.verdict)}</h2><p>${esc(k.line)}</p>${k.strip ? '<canvas id="strip" role="img" aria-label="Tonight\'s clouds, Moon and events"></canvas>' : ''}` +
-      (S.notify === false ? '<div class="card"><div><b>Notifications are off</b><small>StarForge can\'t tell you when something\'s up.</small><div class="tags"><button class="soft" data-do="notify">Turn on</button></div></div></div>' : '') +
+      (S.notify === false ? '<div class="card"><div><b>Notifications are off</b><small>StarGazer can\'t tell you when something\'s up.</small><div class="tags"><button class="soft" data-do="notify">Turn on</button></div></div></div>' : '') +
       k.tonight.map(event).join('') + (k.facts ? `<p class="small">${esc(k.facts)} Grey is cloud: the lower it hangs, the more there is. The dashed line is the Moon.</p>` : '') +
       (k.soon.length ? '<h3>Coming up</h3>' + k.soon.map(event).join('') : '') + `<p class="small">${esc(S.status)}</p>`,
     k => { const p = k.passes[pick = Math.min(pick, Math.max(0, k.passes.length - 1))];
@@ -33,7 +33,7 @@ window.SF = (() => {
     k => '<h2>Upcoming launches</h2><p>"In sight" means close enough to spot from your place if the sky is clear.</p>' +
       (k.launches.map(l => card('launch', l.day + (l.time ? ' ' + l.time : ''), l.sub, l.name, l.detail, (l.inSight ? tag('In sight' + (l.cloud == null ? '' : `, ${l.cloud}% cloud`), l.sky) : '') + tag(l.status || '?', l.go ? 'clear' : 'cloudy'))).join('') || '<p>Waiting for the launch list.</p>')];
 
-  const setup = () => `<h2>Where do you watch the sky?</h2><p>StarForge works out passes, darkness and cloud for this spot. It's only sent to the weather service, to get your cloud forecast.</p>${finder()}`;
+  const setup = () => `<h2>Where do you watch the sky?</h2><p>StarGazer works out passes, darkness and cloud for this spot. It's only sent to the weather service, to get your cloud forecast.</p>${finder()}`;
   const finder = () => '<input type="search" id="find" enterkeyhint="search" autocomplete="off" placeholder="Town, postcode or 40.71, -74.01" aria-label="Search for a place"><div class="found" id="found"></div><div style="margin:12px 0"><button class="soft" data-do="locate">Use my location</button></div>';
 
   let drawn = '';
@@ -56,7 +56,7 @@ window.SF = (() => {
     el.hidden = !u;
     if (!u) return;
     const busy = u.stage === 'downloading' || u.stage === 'installing';
-    el.innerHTML = `<div>StarForge ${esc(u.version)} is out<small>${esc(u.stage === 'downloading' ? `Downloading, ${u.progress}%` : busy ? 'Installing…' : u.problem || 'Free, from GitHub')}</small></div>${busy ? '' : '<button class="go" data-do="update">Update</button>'}`;
+    el.innerHTML = `<div>StarGazer ${esc(u.version)} is out<small>${esc(u.stage === 'downloading' ? `Downloading, ${u.progress}%` : busy ? 'Installing…' : u.problem || 'Free, from GitHub')}</small></div>${busy ? '' : '<button class="go" data-do="update">Update</button>'}`;
   }
 
   // ---- charts ----
@@ -93,9 +93,9 @@ window.SF = (() => {
     for (const e of s.events) {
       const a = Math.max(4, e.a * w), b = Math.min(w - 4, e.b * w), col = css(e.kind);
       if (b - a > 14) { x.globalAlpha = e.sky === 'cloudy' ? .3 : .55; x.fillStyle = col; x.beginPath(); x.roundRect(a, e.kind === 'meteor' ? h - 13 : h - 25, b - a, 8, 4); x.fill(); x.globalAlpha = 1; }
-      else { x.beginPath(); x.arc(Math.min(Math.max((a + b) / 2, 8), w - 8), h - 21, 5.5, 0, 7); x.fillStyle = e.sky === 'cloudy' ? '#14122b' : col; x.fill(); x.strokeStyle = col; x.lineWidth = 1.8; x.stroke(); }
+      else { x.beginPath(); x.arc(Math.min(Math.max((a + b) / 2, 8), w - 8), h - 21, 5.5, 0, 7); x.fillStyle = e.sky === 'cloudy' ? '#0b0b0c' : col; x.fill(); x.strokeStyle = col; x.lineWidth = 1.8; x.stroke(); }
     }
-    if (s.now > 0 && s.now < 1) { x.strokeStyle = css('amber'); x.lineWidth = 2; x.beginPath(); x.moveTo(s.now * w, 0); x.lineTo(s.now * w, h); x.stroke(); }
+    if (s.now > 0 && s.now < 1) { x.strokeStyle = css('accent-text'); x.lineWidth = 2; x.beginPath(); x.moveTo(s.now * w, 0); x.lineTo(s.now * w, h); x.stroke(); }
     x.fillStyle = css('muted'); x.textAlign = 'center'; const every = [1, 2, 3, 4, 6].find(e => w / (s.hours.length / e) > 50) || 6;
     for (const [p, hr, t] of s.hours) if (hr % every === 0 && p * w > 22 && p * w < w - 22) x.fillText(t, p * w, H - 10);
   }
@@ -137,7 +137,7 @@ window.SF = (() => {
       STEPS.map(([k, t, lo, hi, st, u]) => `<div class="row"><span>${t}</span><button class="step" data-step="${k}" data-by="${-st}" aria-label="Less">−</button><output id="o-${k}">${s[k]}${u}</output><button class="step" data-step="${k}" data-by="${st}" aria-label="More">+</button></div>`).join('') +
       sw('quiet_enabled', 'Quiet hours') + `<div class="row"><span>From</span>${hour('quiet_from')}<span style="flex:none">to</span>${hour('quiet_to')}</div>` + sw('clock_24h', '24-hour clock') +
       `<h3>Updates</h3><div class="row"><span>New versions</span><select data-text="update_mode" aria-label="New versions">${[['auto', 'Install by itself'], ['notify', 'Tell me first'], ['off', 'Don\'t check']].map(([v, t]) => `<option value="${v}" ${s.update_mode === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>` +
-      (S.installs ? '' : '<p>Android needs your OK once before StarForge can install its own updates.</p><button class="soft" data-do="installs" style="margin-bottom:10px">Allow updates</button> ') + `<button class="soft" data-do="check">Check now</button><p class="small" style="margin-top:12px">You have StarForge ${esc(S.version)}. ${esc(S.status)}</p>`;
+      (S.installs ? '' : '<p>Android needs your OK once before StarGazer can install its own updates.</p><button class="soft" data-do="installs" style="margin-bottom:10px">Allow updates</button> ') + `<button class="soft" data-do="check">Check now</button><p class="small" style="margin-top:12px">You have StarGazer ${esc(S.version)}. ${esc(S.status)}</p>`;
   }
 
   // ---- taps ----

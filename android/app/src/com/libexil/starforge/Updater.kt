@@ -14,7 +14,7 @@ import java.io.IOException
 import java.security.MessageDigest
 
 /**
- * Updates from StarForge's GitHub releases. The APK is checked against the SHA-256 GitHub publishes, and Android itself
+ * Updates from StarGazer's GitHub releases. The APK is checked against the SHA-256 GitHub publishes, and Android itself
  * refuses one signed by anyone else. The first update needs a tap; after that, Android 12 and newer can install them silently.
  */
 object Updater {
@@ -39,7 +39,7 @@ object Updater {
             try { val f = download(ctx, rel); if (!visible && ctx.packageManager.canRequestPackageInstalls()) { st.put("tried-${rel.version}", st.long("tried-${rel.version}") + 1); install(ctx, f); return } }
             catch (_: Exception) {}
         }
-        if (st.text("toldAbout") != rel.version) { st.put("toldAbout", rel.version); tell(ctx, "StarForge ${rel.version} is ready", "Tap to update.", null) }
+        if (st.text("toldAbout") != rel.version) { st.put("toldAbout", rel.version); tell(ctx, "StarGazer ${rel.version} is ready", "Tap to update.", null) }
     }
 
     private fun find(ctx: Context): Releases.Release? {
@@ -55,7 +55,7 @@ object Updater {
         if (busy) return
         if (!manual && (Store.of(ctx).settings.updateMode == "off" || (state == null && System.currentTimeMillis() - Store.of(ctx).long("updateCheck") < DAY / 4))) return
         Thread {
-            try { if (find(ctx) == null && manual) say("StarForge ${version(ctx)} is the newest version") }
+            try { if (find(ctx) == null && manual) say("StarGazer ${version(ctx)} is the newest version") }
             catch (e: Exception) { if (manual) say(if (e.message?.contains("404") == true) "No updates have been published yet" else "Couldn't check for updates: ${e.message}") }
         }.start()
     }
@@ -124,7 +124,7 @@ object Updater {
                 ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 state?.let { set(it + ("stage" to "found")) }
                 if (visible) try { ctx.startActivity(ask); return } catch (_: Exception) {}
-                tell(ctx, "StarForge ${state?.get("version") ?: "update"} is ready", "Tap to install it.", ask)
+                tell(ctx, "StarGazer ${state?.get("version") ?: "update"} is ready", "Tap to install it.", ask)
             }
             PackageInstaller.STATUS_FAILURE_ABORTED -> state?.let { set(it + ("stage" to "found")) }
             else -> { state?.let { set(it + mapOf("stage" to "found", "problem" to (intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "Android refused the update"))) } }

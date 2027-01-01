@@ -115,7 +115,7 @@ class MainWindow(QMainWindow):
     def __init__(self, engine: Engine):
         super().__init__()
         self.engine, self.s = engine, engine.settings
-        self.setWindowTitle("StarForge")
+        self.setWindowTitle("StarGazer")
         self.resize(1080, 780)
         self.setMinimumSize(900, 580)
         self.update_info: updater.Update | None = None
@@ -164,7 +164,7 @@ class MainWindow(QMainWindow):
         logo = QLabel()
         logo.setPixmap(theme.mark(30, 2))
         lay.addWidget(logo)
-        lay.addWidget(label("StarForge", "title"))
+        lay.addWidget(label("StarGazer", "title"))
         lay.addSpacing(26)
         self.tabs = QButtonGroup(self)
         for i, name in enumerate(self.TABS):
@@ -214,7 +214,7 @@ class MainWindow(QMainWindow):
         v = QVBoxLayout(box)
         v.setSpacing(12)
         v.addWidget(label("Where do you watch the sky?", "big"))
-        v.addWidget(label("StarForge works out passes, darkness and cloud for this spot. It's only sent to the weather service, to get your cloud forecast.", "muted", True))
+        v.addWidget(label("StarGazer works out passes, darkness and cloud for this spot. It's only sent to the weather service, to get your cloud forecast.", "muted", True))
         self.setup_pick = PlacePicker()
         v.addWidget(self.setup_pick)
         go = QPushButton("Use this place", objectName="primary")
@@ -505,7 +505,7 @@ class MainWindow(QMainWindow):
             from ..sources import ALL
             names = [f"{x.label}: {errs[x.key]}" for x in ALL if x.key in errs]
             if len(names) > 2 and all("connect" in n for n in names):
-                self.status.setText("Offline, showing saved data. StarForge keeps retrying.")
+                self.status.setText("Offline, showing saved data. StarGazer keeps retrying.")
             else:
                 self.status.setText("Having trouble with " + "; ".join(names) + ". Retrying in a few minutes.")
         elif self.engine.sky:
@@ -514,7 +514,7 @@ class MainWindow(QMainWindow):
     def _each_minute(self) -> None:
         if self.tray and self.engine.sky:
             verdict, _ = headline(self.engine.sky, self.s, self.clock)
-            self.tray.setToolTip(f"StarForge: {verdict}")
+            self.tray.setToolTip(f"StarGazer: {verdict}")
         if not self.isVisible():
             self._auto_install()
 
@@ -536,9 +536,9 @@ class MainWindow(QMainWindow):
 
     def _tray(self) -> QSystemTrayIcon:
         t = QSystemTrayIcon(theme.icon(), self)
-        t.setToolTip("StarForge")
+        t.setToolTip("StarGazer")
         m = QMenu(self)
-        for text, fn in (("Open StarForge", self.bring_to_front), ("Refresh now", lambda: self.engine.refresh(True)),
+        for text, fn in (("Open StarGazer", self.bring_to_front), ("Refresh now", lambda: self.engine.refresh(True)),
                          ("Check for updates", lambda: self.check_updates(manual=True)), ("Settings", lambda: (self.bring_to_front(), self.open_settings())),
                          (None, None), ("Quit", self.quit)):
             if text is None:
@@ -598,19 +598,19 @@ class MainWindow(QMainWindow):
         self._update_job = None
         if not info:
             if self._manual:
-                self.show_notification("StarForge is up to date", "You have the newest version.")
+                self.show_notification("StarGazer is up to date", "You have the newest version.")
             return
         fresh = not self.update_info or self.update_info.version != info.version
         self.update_info = info
         if updater.can_install() and self.s.update_mode == "auto":
             self._download()
         else:
-            self._banner_show(f"StarForge {info.version} is out", "Update now" if updater.can_install() else "Download")
+            self._banner_show(f"StarGazer {info.version} is out", "Update now" if updater.can_install() else "Download")
             if fresh:
-                self.show_notification(f"StarForge {info.version} is out", "Open StarForge to update.")
+                self.show_notification(f"StarGazer {info.version} is out", "Open StarGazer to update.")
 
     def _download(self) -> None:
-        self._banner_show(f"Downloading StarForge {self.update_info.version}", None, True)
+        self._banner_show(f"Downloading StarGazer {self.update_info.version}", None, True)
         w = Worker(updater.download, self.update_info, with_progress=True)
         w.signals.progress.connect(lambda _s, d, t: self.banner_bar.setValue(int(1000 * d / t) if t else 0))
         w.signals.finished.connect(self._downloaded)
@@ -621,7 +621,7 @@ class MainWindow(QMainWindow):
     def _downloaded(self, path) -> None:
         self._update_job = None
         self.update_file = path
-        self._banner_show(f"StarForge {self.update_info.version} is ready", "Restart to update")
+        self._banner_show(f"StarGazer {self.update_info.version} is ready", "Restart to update")
         if getattr(self, "_install_now", False):
             self._install_now = False
             self._install("window")
@@ -632,7 +632,7 @@ class MainWindow(QMainWindow):
         self._update_job = None
         self._install_now = False
         if self.update_info:
-            self._banner_show(f"StarForge {self.update_info.version} didn't download. {error}", "Try again")
+            self._banner_show(f"StarGazer {self.update_info.version} didn't download. {error}", "Try again")
         elif getattr(self, "_manual", False):
             self.show_notification("Couldn't check for updates", str(error))
 

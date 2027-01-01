@@ -24,7 +24,7 @@ def _server_name() -> str:
 
 
 def _already_running() -> bool:
-    """If StarForge is already open, ask it to show its window and return True."""
+    """If StarGazer is already open, ask it to show its window and return True."""
     sock = QLocalSocket()
     sock.connectToServer(_server_name())
     if sock.waitForConnected(300):
@@ -86,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
 
     settings = Settings.load()
     if is_frozen():
-        try:  # keeps the startup entry pointing at wherever StarForge lives now
+        try:  # keeps the startup entry pointing at wherever StarGazer lives now
             set_start_with_windows(settings.start_with_windows)
         except OSError:
             pass
@@ -104,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
     if not hidden:
         win.show()
     if args.updated:
-        QTimer.singleShot(1500, lambda: win.show_notification("StarForge updated", f"You're now on v{__version__}."))
+        QTimer.singleShot(1500, lambda: win.show_notification("StarGazer updated", f"You're now on v{__version__}."))
     QTimer.singleShot(200, engine.begin)
     QTimer.singleShot(8000, win.check_updates)
     return app.exec()

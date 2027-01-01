@@ -43,7 +43,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         web = WebView(this)
-        web.setBackgroundColor(Color.parseColor("#14122b"))
+        web.setBackgroundColor(Color.parseColor("#0b0b0c"))
         web.overScrollMode = View.OVER_SCROLL_NEVER
         web.settings.apply { javaScriptEnabled = true; allowContentAccess = false; setSupportZoom(false); textZoom = (100 * resources.configuration.fontScale).toInt().coerceIn(85, 140) }
         web.webViewClient = object : WebViewClient() {
@@ -195,7 +195,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun checkUpdate() = Updater.check(this@MainActivity, true) { say(it) }
         @JavascriptInterface fun update() {
             if (packageManager.canRequestPackageInstalls()) Updater.updateNow(applicationContext) { say(it) }
-            else { say("Allow StarForge to install its own updates, then come back and tap Update again"); openInstalls() }
+            else { say("Allow StarGazer to install its own updates, then come back and tap Update again"); openInstalls() }
         }
     }
 

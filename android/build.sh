@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-#  Builds StarForge into  build/StarForge-<version>.apk
+#  Builds StarGazer into  build/StarForge-<version>.apk
 #
 #  Needs only Java 17+ (and curl, unzip, zip). The Android build tools are
 #  downloaded once from GitHub into .tools/ and checked against fixed SHA-256

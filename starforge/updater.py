@@ -1,7 +1,7 @@
-"""StarForge updating itself from its GitHub releases.
+"""StarGazer updating itself from its GitHub releases.
 
 It downloads the new installer, checks it against the SHA-256 GitHub publishes for it, and runs it
-silently. The installer closes StarForge, replaces the files and starts it again. The portable zip
+silently. The installer closes StarGazer, replaces the files and starts it again. The portable zip
 can't be replaced that way, so there it only points at the download page.
 """
 
@@ -24,7 +24,8 @@ from .system import is_frozen
 
 LATEST = f"https://api.github.com/repos/{APP_REPO}/releases/latest"
 PAGE = f"https://github.com/{APP_REPO}/releases/latest"
-SETUP = "StarForge-Setup-*.exe"
+SETUP = ("StarForge-Setup-*.exe", "StarGazer-Setup-*.exe")   # the second is for when the repo takes the new name
+DOWNLOADS = (f"https://github.com/{APP_REPO}/", "https://github.com/LibexiL/StarGazer/")
 MAX_TRIES = 2  # automatic installs of one version before it waits for a click
 
 
@@ -55,8 +56,8 @@ def read_release(r: dict) -> Update | None:
     tag = r.get("tag_name") or ""
     if r.get("draft") or r.get("prerelease") or not is_newer(tag):
         return None
-    asset = next((a for a in r.get("assets", []) if fnmatch.fnmatch(a["name"], SETUP)), None)
-    if not asset or not asset["browser_download_url"].startswith(f"https://github.com/{APP_REPO}/"):
+    asset = next((a for a in r.get("assets", []) if any(fnmatch.fnmatch(a["name"], p) for p in SETUP)), None)
+    if not asset or not asset["browser_download_url"].startswith(DOWNLOADS):
         return None
     digest = asset.get("digest") or ""
     return Update(tag.lstrip("vV"), r.get("body") or "", r.get("html_url") or PAGE, asset["browser_download_url"],
@@ -99,7 +100,7 @@ def _sha(path: Path) -> str:
 def download(u: Update, progress: Callable[[str, int, int], None] | None = None,
              cancelled: Callable[[], bool] | None = None) -> Path:
     if not u.sha256:
-        raise UpdateError("GitHub has no checksum for this update, so StarForge won't install it by itself.")
+        raise UpdateError("GitHub has no checksum for this update, so StarGazer won't install it by itself.")
     dest = folder() / u.name
     if dest.exists() and _sha(dest) == u.sha256:
         return dest

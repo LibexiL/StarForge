@@ -15,7 +15,7 @@ const Point = (() => {
 
   function open(id) {
     on = true; root.hidden = false; target = id || null; locked = told = ''; live = missing = false;
-    for (const k of ['satellite', 'meteor', 'aurora', 'launch', 'moon', 'sun', 'planet', 'amber', 'text', 'muted']) colors[k] = css(k);
+    for (const k of ['satellite', 'meteor', 'aurora', 'launch', 'moon', 'sun', 'planet', 'accent-text', 'text', 'muted']) colors[k] = css(k);
     size(); spin = +Android.screenTurn() || 0; Scenes.awake(false); Android.point(true); Android.map();
     clearInterval(clock); clock = setInterval(() => Android.map(), 45000);
     cancelAnimationFrame(frame); frame = requestAnimationFrame(draw);
@@ -86,7 +86,7 @@ const Point = (() => {
     if (!data) return tell(null, '');
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.strokeStyle = 'rgba(255,226,190,.35)'; x.lineWidth = 1.2; line(Array.from({ length: 73 }, (_, i) => vec(0, i * 5)));
-    SHORT.forEach((n, i) => { const p = project(vec(-3.2, i * 45)); if (!near(p, 30)) return; x.font = i % 2 ? '700 13px Nunito' : '800 20px Nunito'; x.fillStyle = i ? i % 2 ? colors.muted : colors.text : colors.amber; x.fillText(n, ...p); });
+    SHORT.forEach((n, i) => { const p = project(vec(-3.2, i * 45)); if (!near(p, 30)) return; x.font = i % 2 ? '700 13px Nunito' : '800 20px Nunito'; x.fillStyle = i ? i % 2 ? colors.muted : colors.text : colors['accent-text']; x.fillText(n, ...p); });
 
     x.strokeStyle = `rgba(205,190,240,${.34 * dim})`; x.font = '13px Nunito';
     for (const s of data.shapes) {
@@ -125,11 +125,11 @@ const Point = (() => {
         if (abs(side) > 6 && abs(up) < 75) parts.push(`turn ${side > 0 ? 'right' : 'left'} ${round(abs(side))}°`);
         if (abs(rise) > 5) parts.push(`tilt ${rise > 0 ? 'up' : 'down'} ${round(abs(rise))}°`);
         hint = parts.join(', then ') || 'almost there'; hint = hint[0].toUpperCase() + hint.slice(1);
-        x.save(); x.translate(w / 2, mid()); x.rotate(atan2(-dot(v, view.u), dot(v, view.r))); x.fillStyle = colors.amber;
+        x.save(); x.translate(w / 2, mid()); x.rotate(atan2(-dot(v, view.u), dot(v, view.r))); x.fillStyle = colors['accent-text'];
         x.beginPath(); x.moveTo(84, 0); x.lineTo(58, -16); x.lineTo(65, 0); x.lineTo(58, 16); x.fill(); x.restore(); locked = '';
       } else if (locked !== aim.id) { locked = aim.id; Android.buzz(); }
     } else locked = '';
-    x.strokeStyle = locked || (!aim && closest) ? colors.amber : 'rgba(253,243,230,.55)'; x.lineWidth = locked ? 3.5 : 2;
+    x.strokeStyle = locked || (!aim && closest) ? colors['accent-text'] : 'rgba(232,230,225,.55)'; x.lineWidth = locked ? 3.5 : 2;
     x.beginPath(); x.arc(w / 2, mid(), 40, 0, 7); x.stroke();
     tell(aim || (closest && closest.t), hint);
   }
